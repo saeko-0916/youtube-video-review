@@ -1,0 +1,19 @@
+{
+  "skill_name": "video-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "「/Volumes/Extreme SSD/ClaudeCode/①開発コンセプトと目的・有機イオン化ミネラルとは？.mp4」を添削してほしい。カット割りとテンポ、テロップ、音量バランス、全部チェックして。",
+      "expected_output": "A Markdown report with: (1) a score summary table with per-category scores (カット割り・テンポ, テロップ・字幕, 音量バランス, 総合) each with a one-line rationale, and (2) a chronological timestamped findings list (mm:ss + category tag + concrete note) covering real, specific observations grounded in the actual video content -- not generic/templated feedback. Should use the analyze_video.py script's ffmpeg-based data (cuts, silence, loudness anomalies) combined with visual review of sampled frames.",
+      "files": ["/Volumes/Extreme SSD/ClaudeCode/①開発コンセプトと目的・有機イオン化ミネラルとは？.mp4"],
+      "assertions": [
+        "Report includes a score summary table with numeric scores for カット割り・テンポ, テロップ・字幕, 音量バランス, and 総合",
+        "Scores are not all identical/templated (i.e. show real variation reflecting actual findings, not a generic 70-85 band for everything)",
+        "Report includes a chronological timestamped findings list (mm:ss format) with at least 5 distinct entries",
+        "Each timestamped entry has a category tag (テンポ/テロップ/音量/その他)",
+        "Findings reference concrete, specific observations (e.g. actual telop content, actual described visuals, specific timestamps tied to detected cuts/silence/loudness anomalies) rather than generic boilerplate that could apply to any video",
+        "Report acknowledges at least one real limitation (e.g. volume analysis can't separate voice from BGM) if relevant findings were flagged"
+      ]
+    }
+  ]
+}
